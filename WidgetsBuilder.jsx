@@ -76,7 +76,7 @@ class SideBarComponent extends React.Component {
         this.props.onUnmount();
     }
     render() {
-        debugger;
+        // debugger;
         return (
             <DockPanel
                 open={this.props.enabled}
@@ -131,7 +131,7 @@ const WidgetsBuilderButton = connect((state) => ({ available: widgetBuilderAvail
     }) => {
     const ItemComponent = itemComponent;
     const layer = selectedNodes?.[0]?.node;
-    debugger;
+    // debugger;
     if (available && [statusTypes.LAYER].includes(status) && layer?.search && layer.search !== 'vector' && !layer?.error) {
         return (
             <ItemComponent

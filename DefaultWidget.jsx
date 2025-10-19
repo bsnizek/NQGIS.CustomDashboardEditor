@@ -1,6 +1,7 @@
 import React from 'react';
 
 import {DelimiterMapWidget} from "@js/plugins/delimiterMapWidget/components/enhancedWidgets";
+import {CustomCounterWidget} from "@js/plugins/delimiterMapWidget/components/CustomCounterWidget";
 
 import {
     TextWidget,
@@ -35,7 +36,10 @@ const renderTableWidget = (props) => {
 
 const renderCounterWidget = (props) => {
     const {w, toggleCollapse, dependencies, onDelete, onEdit} = props;
-    return <CounterWidget {...w}
+    // console.log('🎨 DefaultWidget rendering counter:', w.id);
+    // console.log('  - dependencies prop:', dependencies);
+    // console.log('  - dependenciesMap:', w.dependenciesMap);
+    return <CustomCounterWidget {...w}
         {...getWidgetOpts(w)}
         toggleCollapse={toggleCollapse}
         dependencies={dependencies}
@@ -56,7 +60,7 @@ const renderMapWidget = (props) => {
 const renderDelimiterMapWidget = (props) => {
     const {w, toggleCollapse, dependencies, onDelete, onEdit} = props;
     if (!DelimiterMapWidget) {
-        console.error('DelimiterMapWidget is undefined!');
+        // console.error('DelimiterMapWidget is undefined!');
         return null;
     }
     return <DelimiterMapWidget {...w}

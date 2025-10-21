@@ -90,5 +90,3 @@ export default createPlugin('CustomAddWidgetDashboard', {
     epics: epics
      */
 });
-
-translationsList.push('./js/plugins/customWidgetsBuilder/translations');

@@ -18,7 +18,7 @@ import { createPlugin } from '@mapstore/utils/PluginsUtils';
 // import epics from "./epics/customWidgetsBuilder";
 // import reducers from "@mapstore/reducers/widgetBuilder";
 // import additionalLayersReducer from "@mapstore/reducers/additionallayers";
-import {translationsList} from "@js/translations/translationsList";
+// import {translationsList} from "@js/translations/translationsList";
 import { setEditing } from '@mapstore/actions/dashboard';
 import {createWidget} from "@mapstore/actions/widgets";
 

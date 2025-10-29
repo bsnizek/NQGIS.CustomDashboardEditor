@@ -13,6 +13,8 @@ import { compose, branch, renderComponent, withProps} from 'recompose';
 
 import {getEditingWidget} from '@mapstore/selectors/widgets';
 
+import WidgetTypeSelector from './widgetbuilder/CustomWidgetTypeSelector';
+import {widgetBuilders} from "@js/widgetBuilders";
 
 const mapStateToProps = createSelector(
     getEditingWidget,
@@ -20,32 +22,6 @@ const mapStateToProps = createSelector(
         widgetType: settings && settings.widgetType
     })
 );
-
-/*
-Replaced by registry in js/
-import ChartBuilder from './ChartBuilder';
-import TextBuilder from './TextBuilder';
-import TableBuilder from './TableBuilder';
-import MapBuilder from './MapBuilder';
-import CounterBuilder from './CounterBuilder';
-import LegendBuilder from './LegendBuilder';
-*/
-
-// TODO: Check whether this one works with MS2 one
-import WidgetTypeSelector from './widgetbuilder/CustomWidgetTypeSelector';
-import {widgetBuilders} from "@js/widgetBuilders";
-
-/*
-Replaced by registry in js/
-const Builders = {
-    chart: ChartBuilder,
-    text: TextBuilder,
-    table: TableBuilder,
-    map: MapBuilder,
-    counter: CounterBuilder,
-    legend: LegendBuilder
-};
-*/
 
 /**
  * Allows the selection of a widget type to start the related wizard

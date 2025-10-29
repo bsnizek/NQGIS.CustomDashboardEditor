@@ -1,15 +1,15 @@
 import React from 'react';
 
-import {DelimiterMapWidget} from "@js/plugins/delimiterMapWidget/components/enhancedWidgets";
-import {CustomCounterWidget} from "@js/plugins/delimiterMapWidget/components/CustomCounterWidget";
+import {
+    CustomChartWidget,
+    CustomCounterWidget, CustomTableWidget,
+    DelimiterMapWidget
+} from "@js/plugins/delimiterMapWidget/components/enhancedWidgets";
 
 import {
     TextWidget,
-    TableWidget,
-    // CounterWidget,
     MapWidget,
-    LegendWidget,
-    ChartWidget
+    LegendWidget
 } from "@mapstore/components/widgets/widget/enhancedWidgets";
 
 const getWidgetOpts = (w) => w?.widgetOpts?.[w.widgetType];
@@ -24,34 +24,47 @@ const renderTextWidget = (props) => {
 
 const renderTableWidget = (props) => {
     const {w, toggleCollapse, exportCSV, dependencies, onDelete, onEdit} = props;
-    return <TableWidget {...w}
+    return (<CustomTableWidget {...w}
         {...getWidgetOpts(w)}
         toggleCollapse={toggleCollapse}
         exportCSV={exportCSV}
         dependencies={dependencies}
         onDelete={onDelete}
         onEdit={onEdit}
-    />;
+    />);
 };
 
 const renderCounterWidget = (props) => {
     const {w, toggleCollapse, dependencies, onDelete, onEdit} = props;
-    return <CustomCounterWidget {...w}
+    return (<CustomCounterWidget {...w}
         {...getWidgetOpts(w)}
         toggleCollapse={toggleCollapse}
         dependencies={dependencies}
         onDelete={onDelete}
-        onEdit={onEdit} />;
+        onEdit={onEdit} />);
+};
+
+const renderChartWidget = (props) => {
+    const {w, toggleCollapse, exportCSV, exportImage, dependencies, onDelete, onEdit} = props;
+    return (<CustomChartWidget
+        {...w}
+        {...getWidgetOpts(w)}
+        toggleCollapse={toggleCollapse}
+        exportCSV={exportCSV}
+        dependencies={dependencies}
+        exportImage={exportImage}
+        onDelete={onDelete}
+        onEdit={onEdit} />);
 };
 
 const renderMapWidget = (props) => {
     const {w, toggleCollapse, dependencies, onDelete, onEdit} = props;
-    return <MapWidget {...w}
+    return (<MapWidget {...w}
         {...getWidgetOpts(w)}
         toggleCollapse={toggleCollapse}
         dependencies={dependencies}
         onDelete={onDelete}
-        onEdit={onEdit} />;
+        onEdit={onEdit} />);
 };
 
 const renderDelimiterMapWidget = (props) => {
@@ -60,32 +73,20 @@ const renderDelimiterMapWidget = (props) => {
         // console.error('DelimiterMapWidget is undefined!');
         return null;
     }
-    return <DelimiterMapWidget {...w}
+    return (<DelimiterMapWidget {...w}
         {...getWidgetOpts(w)}
         toggleCollapse={toggleCollapse}
         dependencies={dependencies}
         onDelete={onDelete}
-        onEdit={onEdit} />;
+        onEdit={onEdit} />);
 };
 
 const renderLegendWidget = (props) => {
     const {w, toggleCollapse, dependencies, onDelete, onEdit} = props;
-    return <LegendWidget {...w}
+    return (<LegendWidget {...w}
         {...getWidgetOpts(w)}
         toggleCollapse={toggleCollapse}
         dependencies={dependencies}
-        onDelete={onDelete}
-        onEdit={onEdit} />;
-};
-
-const renderChartWidget = (props) => {
-    const {w, toggleCollapse, exportCSV, exportImage, dependencies, onDelete, onEdit} = props;
-    return (<ChartWidget {...w}
-        {...getWidgetOpts(w)}
-        toggleCollapse={toggleCollapse}
-        exportCSV={exportCSV}
-        dependencies={dependencies}
-        exportImage={exportImage}
         onDelete={onDelete}
         onEdit={onEdit} />);
 };
@@ -122,3 +123,4 @@ const DefaultWidget = ({
     }
 };
 export default DefaultWidget;
+

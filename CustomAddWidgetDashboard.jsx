@@ -83,10 +83,4 @@ export default createPlugin('CustomAddWidgetDashboard', {
             priority: 0
         }
     }
-    /*
-    reducers: {
-        widgetBuilder: reducers
-    },
-    epics: epics
-     */
 });

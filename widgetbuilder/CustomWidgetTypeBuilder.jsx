@@ -22,29 +22,7 @@ const mapStateToProps = createSelector(
     })
 );
 
-/*
-import ChartBuilder from './ChartBuilder';
-import TextBuilder from './TextBuilder';
-import TableBuilder from './TableBuilder';
-import MapBuilder from './MapBuilder';
-import CounterBuilder from './CounterBuilder';
-import LegendBuilder from './LegendBuilder';
- */
 
-/*
-const Builders = {
-    chart: ChartBuilder,
-    text: TextBuilder,
-    table: TableBuilder,
-    map: MapBuilder,
-    counter: CounterBuilder,
-    legend: LegendBuilder
-};
-*/
-
-/**
- * Allows the selection of a widget type to start the related wizard
- */
 export default compose(
     connect(mapStateToProps),
     withProps(({ typeFilter = () => true, availableDependencies = []}) => ({

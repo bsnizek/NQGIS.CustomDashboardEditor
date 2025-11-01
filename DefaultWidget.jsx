@@ -1,15 +1,17 @@
 import React from 'react';
 
+
 import {
-    CustomChartWidget,
-    CustomCounterWidget, CustomTableWidget,
     DelimiterMapWidget
 } from "@js/plugins/delimiterMapWidget/components/enhancedWidgets";
 
 import {
     TextWidget,
     MapWidget,
-    LegendWidget
+    LegendWidget,
+    ChartWidget,
+    TableWidget,
+    CounterWidget
 } from "@mapstore/components/widgets/widget/enhancedWidgets";
 
 const getWidgetOpts = (w) => w?.widgetOpts?.[w.widgetType];
@@ -24,7 +26,7 @@ const renderTextWidget = (props) => {
 
 const renderTableWidget = (props) => {
     const {w, toggleCollapse, exportCSV, dependencies, onDelete, onEdit} = props;
-    return (<CustomTableWidget {...w}
+    return (<TableWidget {...w}
         {...getWidgetOpts(w)}
         toggleCollapse={toggleCollapse}
         exportCSV={exportCSV}
@@ -36,7 +38,7 @@ const renderTableWidget = (props) => {
 
 const renderCounterWidget = (props) => {
     const {w, toggleCollapse, dependencies, onDelete, onEdit} = props;
-    return (<CustomCounterWidget {...w}
+    return (<CounterWidget {...w}
         {...getWidgetOpts(w)}
         toggleCollapse={toggleCollapse}
         dependencies={dependencies}
@@ -46,7 +48,7 @@ const renderCounterWidget = (props) => {
 
 const renderChartWidget = (props) => {
     const {w, toggleCollapse, exportCSV, exportImage, dependencies, onDelete, onEdit} = props;
-    return (<CustomChartWidget
+    return (<ChartWidget
         {...w}
         {...getWidgetOpts(w)}
         toggleCollapse={toggleCollapse}

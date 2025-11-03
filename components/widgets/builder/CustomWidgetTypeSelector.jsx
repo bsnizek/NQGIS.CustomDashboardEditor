@@ -12,6 +12,8 @@ import FitIcon from "@mapstore/components/misc/FitIcon";
 
 // Changed to widget registry in js/
 
+// TODO: REMOVE?
+
 import { widgets } from "@js/widgets";
 
 export default ({

@@ -72,7 +72,6 @@ const renderMapWidget = (props) => {
 const renderDelimiterMapWidget = (props) => {
     const {w, toggleCollapse, dependencies, onDelete, onEdit} = props;
     if (!DelimiterMapWidget) {
-        // console.error('DelimiterMapWidget is undefined!');
         return null;
     }
     return (<DelimiterMapWidget {...w}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Page with MapStore API</title>
+        <style>
+        #container {
+            position: absolute;
+            top: 100px;
+            left: 100px;
+            right: 100px;
+            bottom: 100px;
+        }
+        </style>
+    </head>
+    <body>
+
+    <!-- To embed a map in a webpage, copy from here... -->
+
+    <div id="container" class="nqgis" style="height: 500px"></div>
+    <script id="ms2-api" src="__BASE__URL__dist/nqgis-api.js"></script>
+    <script type="text/javascript">
+        function msInit() {
+            MapStore2.create('container', {
+                configUrl: "__CONFIG__URL__"__SETTINGS__
+            });
+        }
+        window.addEventListener('load', function() {
+            msInit();
+        })
+    </script>
+
+    <!-- ... to here -->
+
+    </body>
+</html>

@@ -14,13 +14,6 @@ import { connect } from 'react-redux';
 import ToolbarButton from '@mapstore/components/misc/toolbar/ToolbarButton';
 import { buttonCanEdit, isDashboardEditing } from '@mapstore/selectors/dashboard';
 import { createPlugin } from '@mapstore/utils/PluginsUtils';
-
-// import { createCustomWidget } from "./actions/widgets";
-// import epics from "./epics/customWidgetsBuilder";
-// import reducers from "@mapstore/reducers/widgetBuilder";
-// import additionalLayersReducer from "@mapstore/reducers/additionallayers";
-// import {translationsList} from "@js/translations/translationsList";
-
 import { setEditing } from '@mapstore/actions/dashboard';
 import {createWidget} from "@mapstore/actions/widgets";
 
